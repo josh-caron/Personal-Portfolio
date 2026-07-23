@@ -1,29 +1,37 @@
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
+import PageWrapper from './components/PageWrapper';
 import Home from './pages/Home';
 import Education from './pages/Education';
 import Projects from './pages/Projects';
-import Work from './pages/Work'; 
+import Work from './pages/Work';
 
+function AnimatedRoutes() {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PageWrapper><Home /></PageWrapper>} />
+        <Route path="/education" element={<PageWrapper><Education /></PageWrapper>} />
+        <Route path="/projects" element={<PageWrapper><Projects /></PageWrapper>} />
+        <Route path="/work" element={<PageWrapper><Work /></PageWrapper>} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
 
 function App() {
   return (
     <Router>
-      <div style={{ display: 'flex', minHeight: '100vh' }}>
+      <div className="app-shell">
         <Navbar />
-        <main style={{ flexGrow: 1, padding: '2rem' }}>
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/education" element={<Education />} />
-            <Route path="/projects" element={<Projects />} />
-            <Route path="/work" element={<Work />} />
-          </Routes>
+        <main className="main-content">
+          <AnimatedRoutes />
         </main>
       </div>
     </Router>
   );
 }
-
-// Test fix
 
 export default App;
